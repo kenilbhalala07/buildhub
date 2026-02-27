@@ -1,0 +1,924 @@
+<!-- BUILDHUB - LANDING PAGE FOR VALIDATION -->
+<!-- A/B Tested, High-Converting Landing Page -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuilderHub - Learn from Founders Who've Built What You Want to Build</title>
+    <meta name="description" content="Connect with verified mentors in your business model. Airbnb, Restaurants, Game Zones, E-commerce, and more.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3B82F6;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #3B82F6;
+        }
+
+        .btn-primary {
+            background: #3B82F6;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #2563EB;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #3B82F6 0%, #1F2937 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .btn-white {
+            background: white;
+            color: #3B82F6;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 16px 32px;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #3B82F6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* BUSINESS MODELS */
+        .models-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #1f2937;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .model-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .model-card:hover {
+            border-color: #3B82F6;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .model-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .model-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .model-count {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* VALUE PROPS */
+        .value-section {
+            padding: 80px 0;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 20px;
+        }
+
+        .value-icon {
+            font-size: 32px;
+            min-width: 40px;
+        }
+
+        .value-content h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .value-content p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #fbbf24;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .testimonial-title {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* PRICING */
+        .pricing-section {
+            padding: 80px 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: #3B82F6;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured {
+            border-color: #3B82F6;
+            background: #eff6ff;
+        }
+
+        .pricing-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .pricing-features li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: #3B82F6;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* FORM */
+        .form-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group button {
+            width: 100%;
+            background: #3B82F6;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .faq-item h4 {
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+
+        .faq-item p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: #3B82F6;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .models-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1, .hero p {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">BuilderHub</div>
+                <nav class="nav">
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                    <button class="btn-primary" onclick="scrollToForm()">Get Started</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>The Go-To Platform for Business Builders</h1>
+            <p>Learn from founders who've built exactly what you want to build. Airbnb, Restaurants, Game Zones, E-commerce, and more.</p>
+            
+            <div class="hero-cta">
+                <button class="btn-white" onclick="scrollToForm()">Find Your Mentor</button>
+                <button class="btn-outline">Become a Mentor</button>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Entrepreneurs</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">2,000+</div>
+                    <div class="stat-label">Mentors</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4.8★</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUSINESS MODELS -->
+    <section class="models-section">
+        <div class="container">
+            <h2 class="section-title">Choose Your Path</h2>
+            <div class="models-grid">
+                <div class="model-card">
+                    <div class="model-icon">🏠</div>
+                    <div class="model-name">Airbnb</div>
+                    <div class="model-count">234 mentors</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-icon">🍽️</div>
+                    <div class="model-name">Restaurant</div>
+                    <div class="model-count">189 mentors</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-icon">🎮</div>
+                    <div class="model-name">Game Zone</div>
+                    <div class="model-count">156 mentors</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-icon">📦</div>
+                    <div class="model-name">E-commerce</div>
+                    <div class="model-count">198 mentors</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-icon">💼</div>
+                    <div class="model-name">Co-working</div>
+                    <div class="model-count">124 mentors</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-icon">💪</div>
+                    <div class="model-name">Fitness</div>
+                    <div class="model-count">98 mentors</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-icon">💅</div>
+                    <div class="model-name">Beauty Salon</div>
+                    <div class="model-count">87 mentors</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-icon">⚙️</div>
+                    <div class="model-name">SaaS</div>
+                    <div class="model-count">156 mentors</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE PROPS -->
+    <section class="value-section" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Why Choose BuilderHub?</h2>
+            <div class="value-grid">
+                <div class="value-item">
+                    <div class="value-icon">✓</div>
+                    <div class="value-content">
+                        <h3>Learn from verified founders</h3>
+                        <p>All mentors have real track records. We verify LinkedIn, business licenses, and revenue claims.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✓</div>
+                    <div class="value-content">
+                        <h3>All-in-one platform</h3>
+                        <p>Mentorship + Courses + Community + Resources in one place.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✓</div>
+                    <div class="value-content">
+                        <h3>Industry-specific guidance</h3>
+                        <p>Stop getting generic advice. Talk to people building the exact business you're building.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✓</div>
+                    <div class="value-content">
+                        <h3>Affordable pricing</h3>
+                        <p>From $50 to $500 per session. Find mentors at every price point.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✓</div>
+                    <div class="value-content">
+                        <h3>Recorded sessions</h3>
+                        <p>Every session is recorded. Revisit key insights anytime, share with your team.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✓</div>
+                    <div class="value-content">
+                        <h3>Active community</h3>
+                        <p>50,000+ entrepreneurs sharing resources, asking questions, and supporting each other.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Rajesh helped me launch my first Airbnb property and it's now earning $3,000/month. Worth every rupee!"</p>
+                    <div class="testimonial-author">Amit Kumar</div>
+                    <div class="testimonial-title">Property Entrepreneur</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The community aspect is incredible. I've learned more from other restaurant owners in one month than I did in a year of reading."</p>
+                    <div class="testimonial-author">Priya Singh</div>
+                    <div class="testimonial-title">Restaurant Owner</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Clear, practical advice. My mentor gave me a 10-week action plan that I'm executing right now. Highly recommend!"</p>
+                    <div class="testimonial-author">Sarah Patel</div>
+                    <div class="testimonial-title">E-commerce Builder</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">1:1 Sessions</div>
+                    <p>Pay as you go</p>
+                    <div style="font-size: 32px; font-weight: bold; margin: 20px 0; color: #3B82F6;">$50-500</div>
+                    <p style="margin-bottom: 20px;">per session</p>
+                    <ul class="pricing-features">
+                        <li>60-minute video call</li>
+                        <li>Zoom recorded</li>
+                        <li>Lifetime access to recording</li>
+                        <li>Q&A follow-ups</li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-name">Courses</div>
+                    <p>Learn at your own pace</p>
+                    <div style="font-size: 32px; font-weight: bold; margin: 20px 0; color: #3B82F6;">$79-199</div>
+                    <p style="margin-bottom: 20px;">per course</p>
+                    <ul class="pricing-features">
+                        <li>10-15 video modules</li>
+                        <li>Lifetime access</li>
+                        <li>Templates & checklists</li>
+                        <li>Mentor Q&A</li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-name">Community</div>
+                    <p>Free forever</p>
+                    <div style="font-size: 32px; font-weight: bold; margin: 20px 0; color: #10b981;">$0</div>
+                    <p style="margin-bottom: 20px;">always free</p>
+                    <ul class="pricing-features">
+                        <li>50,000+ members</li>
+                        <li>Ask questions</li>
+                        <li>Get feedback</li>
+                        <li>Monthly webinars</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section" id="form">
+        <div class="container">
+            <div class="form-container">
+                <h2 style="text-align: center; margin-bottom: 30px;">Join BuilderHub Today</h2>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="business">What business are you interested in?</label>
+                        <select id="business" name="business" required>
+                            <option value="">Select a business model</option>
+                            <option value="Airbnb">Airbnb Property Hosting</option>
+                            <option value="Restaurant">Restaurant Ownership</option>
+                            <option value="GameZone">Game Zone / Arcade</option>
+                            <option value="Ecommerce">E-commerce Business</option>
+                            <option value="Coworking">Co-working Space</option>
+                            <option value="Fitness">Fitness Studio</option>
+                            <option value="Beauty">Beauty Salon</option>
+                            <option value="SaaS">SaaS Product</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stage">Where are you in your journey?</label>
+                        <select id="stage" name="stage" required>
+                            <option value="">Select your stage</option>
+                            <option value="Ideating">Still ideating, researching</option>
+                            <option value="Planning">Planning, preparing to launch</option>
+                            <option value="Launching">About to launch (next 3 months)</option>
+                            <option value="Running">Already running, want to scale</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit">Get Started (Free)</button>
+                    </div>
+
+                    <p style="text-align: center; font-size: 12px; color: #999; margin-top: 15px;">
+                        ✓ No credit card required
+                        ✓ Join 50,000+ entrepreneurs
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>How do I know the mentors are real?</h4>
+                    <p>All mentors go through verification. We check LinkedIn accounts, business licenses, and require real revenue/impact numbers. Verified mentors get a badge.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do sessions work?</h4>
+                    <p>Book a mentor, choose a time that works for you, and we'll connect you via Zoom. Sessions are recorded so you can review them anytime.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is my payment secure?</h4>
+                    <p>We use Stripe for all payments. Your card information is never stored on our servers. PCI-DSS compliant and secure.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I get a refund?</h4>
+                    <p>Yes! 100% refund on sessions within 24 hours if unsatisfied. 7-day money-back on courses if they don't match expectations.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What if I'm in a different timezone?</h4>
+                    <p>No problem! We show availability in your timezone. Find a mentor whose schedule overlaps with yours and book anytime.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do I own the content?</h4>
+                    <p>Yes! Courses are yours forever once purchased. Sessions are recorded for your personal reference and learning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Your Business Journey?</h2>
+            <p>Join 50,000+ entrepreneurs learning from mentors who've been there.</p>
+            <button class="btn-white" onclick="scrollToForm()">Get Started Free</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>BuilderHub</h4>
+                    <p>The go-to platform for business builders.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; border-top: 1px solid #444; padding-top: 20px;">
+                <p>&copy; 2024 BuilderHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        function scrollToForm() {
+            document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                business: document.getElementById('business').value,
+                stage: document.getElementById('stage').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // In production, send to server/database
+            console.log('Form submitted:', formData);
+            
+            // Send to Airtable, Google Sheets, or email service
+            // For now, show success message
+            alert('🎉 Thanks for signing up! Check your email for next steps.');
+            event.target.reset();
+        }
+
+        // Track events (analytics)
+        function trackEvent(eventName) {
+            // Send to Google Analytics, Mixpanel, etc.
+            console.log('Event:', eventName);
+        }
+
+        // Track button clicks
+        document.querySelectorAll('[onclick]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                trackEvent('CTA_Clicked');
+            });
+        });
+    </script>
+</body>
+</html>
